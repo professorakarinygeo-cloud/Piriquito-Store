@@ -1,0 +1,28 @@
+name: Gerar IPA nao assinado
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/**'
+      - 'index.html'
+      - '.github/workflows/ipa.yml'
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar aplicativo para iOS
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          mkdir -p build/Payload/PiriquitoStore.app/web
+          xcrun --sdk iphoneos swiftc -parse-as-library ios/main.swift -target arm64-apple-ios15.0 -sdk "$SDK" -O -o build/Payload/PiriquitoStore.app/PiriquitoStore
+          cp ios/Info.plist build/Payload/PiriquitoStore.app/Info.plist
+          cp index.html manifest.webmanifest build/Payload/PiriquitoStore.app/web/
+          cd build && zip -qr ../PiriquitoStore-unsigned.ipa Payload
+      - name: Salvar IPA como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: PiriquitoStore-unsigned-IPA
+          path: PiriquitoStore-unsigned.ipa
