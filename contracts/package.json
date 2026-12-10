@@ -1,0 +1,13 @@
+{
+  "name": "credpiri-contract",
+  "private": true,
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0"
+  },
+  "devDependencies": {
+    "solc": "0.8.30"
+  },
+  "scripts": {
+    "compile": "solcjs --bin --abi --base-path . --include-path node_modules CredPiri.sol"
+  }
+}
