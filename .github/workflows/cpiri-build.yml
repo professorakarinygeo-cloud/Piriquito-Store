@@ -1,0 +1,22 @@
+name: CPIRI testnet publisher
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p /tmp/cpiri-build
+          cd /tmp/cpiri-build
+          npm install --no-audit --no-fund solc@0.8.24 @openzeppelin/contracts@5.0.2
+          ./node_modules/.bin/solcjs --bin --abi --optimize --base-path "$GITHUB_WORKSPACE" --include-path node_modules -o "$GITHUB_WORKSPACE/cpiri-artifact" "$GITHUB_WORKSPACE/contracts/CredPiri.sol"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CPIRI-contract
+          path: cpiri-artifact/*CredPiri*
