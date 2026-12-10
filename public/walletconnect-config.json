@@ -1,0 +1,10 @@
+{
+  "projectId": "05435d0c1fd4ecc8a9c864899257c88b",
+  "metadata": {
+    "name": "Piriquito Store",
+    "description": "Checkout CredPiri",
+    "url": "https://piriquito-store.professorakarinygeo.workers.dev/"
+  },
+  "currency": "CPIRI",
+  "enabled": false
+}
