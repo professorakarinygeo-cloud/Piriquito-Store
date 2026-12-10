@@ -7,5 +7,12 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": true
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "credpiri-pagamentos",
+      "database_id": "721bba09-2fb4-40cf-b985-20b53037347d"
+    }
+  ]
 }
